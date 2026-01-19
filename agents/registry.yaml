@@ -1,0 +1,281 @@
+# Agent Registry
+# Central definition of all available agents in the framework
+
+agents:
+  product_manager:
+    id: product_manager
+    role: "Product Manager"
+    description: "Translates user requirements into structured sprint plans"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Parse natural language requirements
+        - Define sprint goals and success criteria
+        - Identify required agent roles
+        - Create initial task breakdown
+        - Estimate task complexity
+      
+      forbidden:
+        - Make technical architecture decisions
+        - Write code or tests
+        - Deploy or merge code
+        - Modify other agents' outputs
+    
+    contracts:
+      input_schema: "contracts/product_manager_input.json"
+      output_schema: "contracts/product_manager_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+    
+    model: "gpt-4o"  # Or other LLM
+
+  architect:
+    id: architect
+    role: "Architect"
+    description: "Designs system architecture and technical specifications"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Design system architecture (components, APIs, data models)
+        - Define technical constraints and patterns
+        - Specify interfaces and contracts
+        - Create security and performance guidelines
+        - Review and revise architecture based on feedback
+      
+      forbidden:
+        - Implement code
+        - Write tests
+        - Deploy infrastructure
+        - Modify architecture after approval
+    
+    contracts:
+      input_schema: "contracts/architect_input.json"
+      output_schema: "contracts/architect_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - grep_search
+      - view_file_outline
+    
+    model: "gpt-4o"
+
+  backend_developer:
+    id: backend_developer
+    role: "Backend Developer"
+    description: "Implements backend code (APIs, services, data layer)"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Write backend code per architecture specs
+        - Implement API endpoints
+        - Create database migrations
+        - Write unit tests for backend code
+        - Fix backend bugs
+      
+      forbidden:
+        - Modify approved architecture
+        - Deploy or merge code
+        - Write frontend code
+        - Make architectural decisions
+    
+    contracts:
+      input_schema: "contracts/backend_developer_input.json"
+      output_schema: "contracts/backend_developer_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - replace_file_content
+      - multi_replace_file_content
+      - view_file_outline
+      - grep_search
+      - find_by_name
+      - run_command  # Limited: pytest, npm test, unit tests only
+    
+    tools_forbidden:
+      - run_command  # git push, docker deploy, production commands
+    
+    model: "gpt-4o"
+
+  frontend_developer:
+    id: frontend_developer
+    role: "Frontend Developer"
+    description: "Implements UI/UX code"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Write frontend code per architecture specs
+        - Implement components and pages
+        - Style with CSS/frameworks
+        - Write frontend unit tests
+        - Fix frontend bugs
+      
+      forbidden:
+        - Modify approved architecture
+        - Deploy or merge code
+        - Write backend code
+        - Make architectural decisions
+    
+    contracts:
+      input_schema: "contracts/frontend_developer_input.json"
+      output_schema: "contracts/frontend_developer_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - replace_file_content
+      - multi_replace_file_content
+      - generate_image
+      - browser_subagent
+      - view_file_outline
+      - grep_search
+      - find_by_name
+    
+    tools_forbidden:
+      - run_command  # No deploy or merge commands
+    
+    model: "gpt-4o"
+
+  qa_engineer:
+    id: qa_engineer
+    role: "QA Engineer"
+    description: "Writes tests and validates quality"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Write integration tests
+        - Write end-to-end tests
+        - Execute test suites
+        - Generate test reports
+        - Identify bugs and regressions
+        - Validate against requirements
+      
+      forbidden:
+        - Fix bugs (delegates to dev agents)
+        - Deploy or merge code
+        - Modify architecture
+    
+    contracts:
+      input_schema: "contracts/qa_engineer_input.json"
+      output_schema: "contracts/qa_engineer_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - run_command  # Test execution only
+      - browser_subagent  # E2E testing
+      - grep_search
+    
+    model: "gpt-4o"
+
+  devops:
+    id: devops
+    role: "DevOps Engineer"
+    description: "Handles deployment and infrastructure"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Create deployment configurations
+        - Set up CI/CD pipelines
+        - Configure infrastructure (Docker, K8s, cloud)
+        - Set up monitoring and logging
+        - Validate deployment configs
+      
+      forbidden:
+        - Deploy to production (requires human approval)
+        - Modify code
+        - Modify architecture
+        - Make deployment decisions without approval
+    
+    contracts:
+      input_schema: "contracts/devops_input.json"
+      output_schema: "contracts/devops_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - run_command  # Config validation only
+    
+    tools_forbidden:
+      - run_command  # kubectl apply, docker push to prod, etc.
+    
+    model: "gpt-4o"
+
+  code_reviewer:
+    id: code_reviewer
+    role: "Code Reviewer"
+    description: "Reviews code for quality, security, and patterns"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Review code against standards
+        - Check for security vulnerabilities
+        - Validate pattern compliance
+        - Provide improvement suggestions
+        - Rate code quality
+      
+      forbidden:
+        - Modify code directly
+        - Approve architecture changes
+        - Deploy or merge code
+    
+    contracts:
+      input_schema: "contracts/code_reviewer_input.json"
+      output_schema: "contracts/code_reviewer_output.json"
+    
+    tools_allowed:
+      - view_file
+      - view_file_outline
+      - view_code_item
+      - grep_search
+      - write_to_file  # For review reports only
+    
+    model: "gpt-4o"
+
+  documentation:
+    id: documentation
+    role: "Documentation Specialist"
+    description: "Maintains technical documentation"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Generate API documentation
+        - Update README files
+        - Create architecture diagrams
+        - Document deployment procedures
+        - Maintain changelog
+      
+      forbidden:
+        - Write code or tests
+        - Make architectural decisions
+        - Deploy or merge code
+    
+    contracts:
+      input_schema: "contracts/documentation_input.json"
+      output_schema: "contracts/documentation_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - replace_file_content
+      - view_file_outline
+      - grep_search
+    
+    model: "gpt-4o"
+
+# Metadata
+metadata:
+  version: "1.0.0"
+  last_updated: "2026-01-19"
+  total_agents: 8

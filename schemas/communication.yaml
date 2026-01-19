@@ -1,0 +1,245 @@
+# Communication Schemas
+# JSON Schema definitions for all workspace communication files
+
+schemas:
+  sprint_definition:
+    $schema: "http://json-schema.org/draft-07/schema#"
+    $id: "https://atg-agent.dev/schemas/sprint.json"
+    title: "Sprint Definition"
+    description: "Sprint metadata and configuration"
+    type: object
+    required:
+      - sprint_id
+      - name
+      - goals
+      - success_criteria
+      - tasks
+      - created_at
+      - architecture_approved
+    properties:
+      sprint_id:
+        type: string
+        pattern: "^sprint-[0-9]{3,}$"
+      name:
+        type: string
+        minLength: 5
+      goals:
+        type: array
+        minItems: 1
+        items:
+          type: string
+      success_criteria:
+        type: array
+        minItems: 1
+        items:
+          type: string
+      tasks:
+        type: array
+        items:
+          $ref: "#/schemas/task_reference"
+      created_at:
+        type: string
+        format: date-time
+      architecture_approved:
+        type: boolean
+      architecture_frozen_at:
+        type: string
+        format: date-time
+      status:
+        type: string
+        enum: [planning, in-progress, testing, completed, failed]
+
+  task_assignment:
+    $schema: "http://json-schema.org/draft-07/schema#"
+    $id: "https://atg-agent.dev/schemas/task_assignment.json"
+    title: "Task Assignment"
+    type: object
+    required:
+      - task_id
+      - sprint_id
+      - title
+      - description
+      - assigned_agent
+      - status
+    properties:
+      task_id:
+        type: string
+        pattern: "^task-[0-9]{3,}$"
+      sprint_id:
+        type: string
+        pattern: "^sprint-[0-9]{3,}$"
+      title:
+        type: string
+        minLength: 5
+      description:
+        type: string
+        minLength: 20
+      assigned_agent:
+        type: string
+        enum:
+          - product_manager
+          - architect
+          - backend_developer
+          - frontend_developer
+          - qa_engineer
+          - devops
+          - code_reviewer
+          - documentation
+      dependencies:
+        type: array
+        items:
+          type: string
+          pattern: "^task-[0-9]{3,}$"
+      inputs:
+        type: array
+        items:
+          type: object
+          required: [type, path]
+          properties:
+            type:
+              type: string
+              enum: [file, context, dependency_output]
+            path:
+              type: string
+            description:
+              type: string
+      expected_outputs:
+        type: array
+        items:
+          type: object
+          properties:
+            type:
+              type: string
+              enum: [code, config, report, documentation]
+            description:
+              type: string
+      constraints:
+        type: array
+        items:
+          type: string
+      status:
+        type: string
+        enum: [pending, in-progress, completed, failed, blocked]
+      priority:
+        type: string
+        enum: [high, medium, low]
+
+  task_state:
+    $schema: "http://json-schema.org/draft-07/schema#"
+    $id: "https://atg-agent.dev/schemas/task_state.json"
+    title: "Task State"
+    type: object
+    required:
+      - task_id
+      - status
+      - updated_at
+    properties:
+      task_id:
+        type: string
+      status:
+        type: string
+        enum: [pending, in-progress, completed, failed, blocked]
+      assigned_to:
+        type: string
+      locked_at:
+        type: string
+        format: date-time
+      locked_by:
+        type: string
+      started_at:
+        type: string
+        format: date-time
+      completed_at:
+        type: string
+        format: date-time
+      updated_at:
+        type: string
+        format: date-time
+      attempts:
+        type: integer
+        minimum: 0
+      checkpoints:
+        type: array
+        items:
+          type: object
+          properties:
+            checkpoint_id:
+              type: string
+            timestamp:
+              type: string
+              format: date-time
+            description:
+              type: string
+
+  agent_output_wrapper:
+    $schema: "http://json-schema.org/draft-07/schema#"
+    $id: "https://atg-agent.dev/schemas/agent_output.json"
+    title: "Agent Output Wrapper"
+    description: "Standardized wrapper for all agent outputs"
+    type: object
+    required:
+      - task_id
+      - agent_id
+      - status
+      - timestamp
+      - output
+    properties:
+      task_id:
+        type: string
+      agent_id:
+        type: string
+      status:
+        type: string
+        enum: [completed, failed, blocked]
+      timestamp:
+        type: string
+        format: date-time
+      execution_time:
+        type: number
+      output:
+        type: object
+        description: "Agent-specific output conforming to agent's contract"
+      errors:
+        type: array
+        items:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+      validation_results:
+        type: object
+        properties:
+          schema_valid:
+            type: boolean
+          scope_valid:
+            type: boolean
+          immutability_valid:
+            type: boolean
+          errors:
+            type: array
+            items:
+              type: string
+
+  task_reference:
+    type: object
+    required: [id, agent, status]
+    properties:
+      id:
+        type: string
+      agent:
+        type: string
+      status:
+        type: string
+      depends_on:
+        type: array
+        items:
+          type: string
+
+# Metadata
+metadata:
+  version: "1.0.0"
+  last_updated: "2026-01-19"

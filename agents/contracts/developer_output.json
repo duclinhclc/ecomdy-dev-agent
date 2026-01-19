@@ -1,0 +1,219 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://atg-agent.dev/schemas/developer_output.json",
+    "title": "Developer Output Schema",
+    "description": "Output contract for Developer agents (backend and frontend)",
+    "type": "object",
+    "required": [
+        "task_id",
+        "files_created",
+        "files_modified",
+        "tests_written",
+        "agent_metadata"
+    ],
+    "properties": {
+        "task_id": {
+            "type": "string",
+            "pattern": "^task-[0-9]{3,}$"
+        },
+        "files_created": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "path",
+                    "type",
+                    "description"
+                ],
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Relative path to created file"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "source",
+                            "test",
+                            "config",
+                            "schema",
+                            "migration"
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "minLength": 10
+                    },
+                    "lines_of_code": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                }
+            }
+        },
+        "files_modified": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "path",
+                    "changes_description"
+                ],
+                "properties": {
+                    "path": {
+                        "type": "string"
+                    },
+                    "changes_description": {
+                        "type": "string"
+                    },
+                    "lines_added": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "lines_removed": {
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                }
+            }
+        },
+        "tests_written": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "file",
+                    "test_count",
+                    "coverage"
+                ],
+                "properties": {
+                    "file": {
+                        "type": "string"
+                    },
+                    "test_count": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "test_types": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "unit",
+                                "integration",
+                                "e2e"
+                            ]
+                        }
+                    },
+                    "coverage": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "Code coverage percentage"
+                    }
+                }
+            }
+        },
+        "implementation_notes": {
+            "type": "string",
+            "description": "Additional notes about implementation decisions"
+        },
+        "dependencies_added": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "version"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "purpose": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "architecture_compliance": {
+            "type": "object",
+            "required": [
+                "compliant",
+                "deviations"
+            ],
+            "properties": {
+                "compliant": {
+                    "type": "boolean",
+                    "description": "Whether implementation follows architecture"
+                },
+                "deviations": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "description",
+                            "reason"
+                        ],
+                        "properties": {
+                            "description": {
+                                "type": "string"
+                            },
+                            "reason": {
+                                "type": "string"
+                            },
+                            "severity": {
+                                "type": "string",
+                                "enum": [
+                                    "minor",
+                                    "major",
+                                    "critical"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "agent_metadata": {
+            "type": "object",
+            "required": [
+                "agent_id",
+                "execution_time",
+                "status"
+            ],
+            "properties": {
+                "agent_id": {
+                    "type": "string",
+                    "enum": [
+                        "backend_developer",
+                        "frontend_developer"
+                    ]
+                },
+                "execution_time": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "completed",
+                        "failed",
+                        "blocked"
+                    ]
+                },
+                "issues_encountered": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "notes": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

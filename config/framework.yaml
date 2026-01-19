@@ -1,0 +1,83 @@
+# Framework Configuration
+
+# Workspace Settings
+workspace:
+  root: "workspace/sprints"
+  templates_dir: "workspace/_templates"
+  checkpoint_frequency: 5  # Create checkpoint every N tasks
+
+# Agent Configuration
+agents:
+  # Model assignments for each agent
+  models:
+    product_manager: "gpt-4o"
+    architect: "gpt-4o"
+    backend_developer: "gpt-4o"
+    frontend_developer: "gpt-4o"
+    qa_engineer: "gpt-4o"
+    devops: "gpt-4o"
+    code_reviewer: "gpt-4o"
+    documentation: "gpt-4o"
+  
+  # Agent pool configuration (for parallel execution)
+  pool:
+    backend_developer:
+      instances: 2
+    frontend_developer:
+      instances: 2
+    qa_engineer:
+      instances: 1
+  
+  # Timeout settings (seconds)
+  timeouts:
+    default: 300
+    architect: 600
+    qa_engineer: 900
+
+# Validation Settings
+validation:
+  # Schema validation strictness
+  strict_schema_validation: true
+  
+  # Scope checking
+  enforce_scope_boundaries: true
+  log_scope_violations: true
+  
+  # Immutability enforcement
+  enforce_architecture_freeze: true
+  allow_architecture_revisions: false
+  enforce_task_locks: true
+
+# Logging Settings
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  output: "logs/framework.log"
+  include_timestamps: true
+  log_agent_outputs: true
+  log_validation_results: true
+
+# Replay Settings
+replay:
+  enabled: true
+  checkpoint_dir: "checkpoints"
+  keep_all_checkpoints: true
+  max_checkpoints: 100
+
+# Human Approval Gates
+approval_gates:
+  architecture_approval_required: true
+  deployment_approval_required: true
+  sprint_completion_approval_required: false
+
+# Performance Settings
+performance:
+  max_parallel_tasks: 4
+  task_queue_size: 10
+  enable_caching: true
+  cache_dir: ".cache"
+
+# Telemetry (optional)
+telemetry:
+  enabled: false
+  endpoint: null
+  report_metrics: false

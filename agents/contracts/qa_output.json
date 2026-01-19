@@ -1,0 +1,246 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://atg-agent.dev/schemas/qa_output.json",
+    "title": "QA Engineer Output Schema",
+    "description": "Output contract for QA Engineer agent - test report",
+    "type": "object",
+    "required": [
+        "task_id",
+        "test_summary",
+        "test_results",
+        "bugs_found",
+        "approval_status",
+        "agent_metadata"
+    ],
+    "properties": {
+        "task_id": {
+            "type": "string",
+            "pattern": "^task-[0-9]{3,}$"
+        },
+        "test_summary": {
+            "type": "object",
+            "required": [
+                "total_tests",
+                "passed",
+                "failed",
+                "skipped"
+            ],
+            "properties": {
+                "total_tests": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "passed": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "failed": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "skipped": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "execution_time": {
+                    "type": "number",
+                    "description": "Total test execution time in seconds"
+                }
+            }
+        },
+        "test_results": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "test_file",
+                    "test_name",
+                    "status"
+                ],
+                "properties": {
+                    "test_file": {
+                        "type": "string"
+                    },
+                    "test_name": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "passed",
+                            "failed",
+                            "skipped"
+                        ]
+                    },
+                    "duration": {
+                        "type": "number",
+                        "description": "Test duration in milliseconds"
+                    },
+                    "error_message": {
+                        "type": "string",
+                        "description": "Error message if failed"
+                    }
+                }
+            }
+        },
+        "coverage": {
+            "type": "object",
+            "properties": {
+                "lines": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "branches": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "functions": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                },
+                "statements": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                }
+            }
+        },
+        "bugs_found": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "severity",
+                    "description",
+                    "steps_to_reproduce"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "pattern": "^bug-[0-9]{3,}$"
+                    },
+                    "severity": {
+                        "type": "string",
+                        "enum": [
+                            "critical",
+                            "high",
+                            "medium",
+                            "low"
+                        ]
+                    },
+                    "description": {
+                        "type": "string",
+                        "minLength": 20
+                    },
+                    "steps_to_reproduce": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "minItems": 1
+                    },
+                    "expected_behavior": {
+                        "type": "string"
+                    },
+                    "actual_behavior": {
+                        "type": "string"
+                    },
+                    "affected_component": {
+                        "type": "string"
+                    },
+                    "suggested_fix": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "performance_metrics": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "metric",
+                    "value",
+                    "threshold",
+                    "passed"
+                ],
+                "properties": {
+                    "metric": {
+                        "type": "string",
+                        "description": "e.g. 'API Response Time', 'Page Load Time'"
+                    },
+                    "value": {
+                        "type": "number"
+                    },
+                    "unit": {
+                        "type": "string",
+                        "description": "e.g. 'ms', 'seconds'"
+                    },
+                    "threshold": {
+                        "type": "number"
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    }
+                }
+            }
+        },
+        "approval_status": {
+            "type": "object",
+            "required": [
+                "approved",
+                "reason"
+            ],
+            "properties": {
+                "approved": {
+                    "type": "boolean",
+                    "description": "Whether sprint can proceed to next phase"
+                },
+                "reason": {
+                    "type": "string",
+                    "minLength": 10,
+                    "description": "Explanation for approval/rejection"
+                },
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Conditions that must be met for approval"
+                }
+            }
+        },
+        "agent_metadata": {
+            "type": "object",
+            "required": [
+                "agent_id",
+                "execution_time",
+                "status"
+            ],
+            "properties": {
+                "agent_id": {
+                    "type": "string",
+                    "const": "qa_engineer"
+                },
+                "execution_time": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "completed",
+                        "failed",
+                        "blocked"
+                    ]
+                },
+                "notes": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

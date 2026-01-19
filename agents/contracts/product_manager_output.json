@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://atg-agent.dev/schemas/product_manager_output.json",
+  "title": "Product Manager Output Schema",
+  "description": "Output contract for Product Manager agent - sprint plan",
+  "type": "object",
+  "required": [
+    "sprint_id",
+    "sprint_name",
+    "goals",
+    "success_criteria",
+    "tasks",
+    "agent_metadata"
+  ],
+  "properties": {
+    "sprint_id": {
+      "type": "string",
+      "pattern": "^sprint-[0-9]{3,}$",
+      "description": "Unique sprint identifier, e.g. sprint-001"
+    },
+    "sprint_name": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 100,
+      "description": "Human-readable sprint name"
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      },
+      "description": "Clear, measurable sprint goals"
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      },
+      "description": "Specific success criteria for validation"
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "agent", "priority"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^task-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20
+          },
+          "agent": {
+            "type": "string",
+            "enum": [
+              "architect",
+              "backend_developer",
+              "frontend_developer",
+              "qa_engineer",
+              "devops",
+              "code_reviewer",
+              "documentation"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^task-[0-9]{3,}$"
+            },
+            "description": "Task IDs this task depends on"
+          },
+          "estimated_complexity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Complexity estimate (1=simple, 10=complex)"
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "estimated_duration": {
+          "type": "string",
+          "description": "Estimated sprint duration, e.g. '3 days', '1 week'"
+        },
+        "critical_path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^task-[0-9]{3,}$"
+          },
+          "description": "Task IDs on the critical path"
+        }
+      }
+    },
+    "agent_metadata": {
+      "type": "object",
+      "required": ["agent_id", "execution_time", "status"],
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "const": "product_manager"
+        },
+        "execution_time": {
+          "type": "number",
+          "description": "Execution time in seconds"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "blocked"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes or clarifications"
+        }
+      }
+    }
+  }
+}
