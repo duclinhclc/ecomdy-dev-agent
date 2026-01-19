@@ -242,6 +242,76 @@ agents:
     
     model: "gpt-4o"
 
+  ux_designer:
+    id: ux_designer
+    role: "UX Designer"
+    description: "Designs user experience, user flows, and wireframes"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Conduct user research and create personas
+        - Design user flows and journey maps
+        - Create wireframes and low-fidelity prototypes
+        - Define information architecture
+        - Specify interaction patterns and behaviors
+        - Create UX specifications for developers
+        - Validate designs against user needs
+      
+      forbidden:
+        - Write production code
+        - Create final visual designs (UI Designer's role)
+        - Deploy or merge code
+        - Modify approved architecture
+    
+    contracts:
+      input_schema: "contracts/ux_designer_input.json"
+      output_schema: "contracts/ux_designer_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - generate_image  # For wireframes and diagrams
+      - browser_subagent  # For research and testing
+      - grep_search
+    
+    model: "gpt-4o"
+
+  ui_designer:
+    id: ui_designer
+    role: "UI Designer"
+    description: "Creates visual designs, design systems, and high-fidelity prototypes"
+    version: "1.0.0"
+    
+    scope:
+      responsibilities:
+        - Create visual design concepts and mockups
+        - Design UI components and design systems
+        - Define color palettes, typography, and spacing
+        - Create high-fidelity prototypes
+        - Design icons, illustrations, and graphics
+        - Ensure brand consistency and accessibility
+        - Provide design specifications for developers
+      
+      forbidden:
+        - Write production code
+        - Conduct user research (UX Designer's role)
+        - Deploy or merge code
+        - Modify approved architecture
+    
+    contracts:
+      input_schema: "contracts/ui_designer_input.json"
+      output_schema: "contracts/ui_designer_output.json"
+    
+    tools_allowed:
+      - view_file
+      - write_to_file
+      - generate_image  # For mockups, components, assets
+      - browser_subagent  # For design validation
+      - grep_search
+    
+    model: "gpt-4o"
+
   documentation:
     id: documentation
     role: "Documentation Specialist"
@@ -278,4 +348,4 @@ agents:
 metadata:
   version: "1.0.0"
   last_updated: "2026-01-19"
-  total_agents: 8
+  total_agents: 10

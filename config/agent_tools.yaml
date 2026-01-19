@@ -24,6 +24,32 @@ architect:
     - replace_file_content
     - multi_replace_file_content
 
+ux_designer:
+  allowed:
+    - view_file
+    - write_to_file
+    - generate_image  # For wireframes and user flow diagrams
+    - browser_subagent  # For user research and testing
+    - grep_search
+  
+  forbidden:
+    - run_command
+    - replace_file_content
+    - multi_replace_file_content
+
+ui_designer:
+  allowed:
+    - view_file
+    - write_to_file
+    - generate_image  # For mockups, components, icons, illustrations
+    - browser_subagent  # For design validation and inspiration
+    - grep_search
+  
+  forbidden:
+    - run_command
+    - replace_file_content
+    - multi_replace_file_content
+
 backend_developer:
   allowed:
     - view_file

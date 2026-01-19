@@ -1,0 +1,345 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://atg-agent.dev/schemas/ux_designer_output.json",
+    "title": "UX Designer Output Schema",
+    "description": "Output contract for UX Designer agent - user flows, wireframes, and UX specifications",
+    "type": "object",
+    "required": [
+        "task_id",
+        "deliverables",
+        "user_flows",
+        "wireframes",
+        "agent_metadata"
+    ],
+    "properties": {
+        "task_id": {
+            "type": "string",
+            "pattern": "^task-[0-9]{3,}$"
+        },
+        "deliverables": {
+            "type": "object",
+            "required": [
+                "files_created"
+            ],
+            "properties": {
+                "files_created": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "path",
+                            "type",
+                            "description"
+                        ],
+                        "properties": {
+                            "path": {
+                                "type": "string",
+                                "description": "Path to created file"
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "wireframe",
+                                    "user_flow",
+                                    "persona",
+                                    "journey_map",
+                                    "specification",
+                                    "diagram"
+                                ]
+                            },
+                            "description": {
+                                "type": "string"
+                            },
+                            "format": {
+                                "type": "string",
+                                "enum": [
+                                    "png",
+                                    "svg",
+                                    "pdf",
+                                    "markdown",
+                                    "yaml"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "user_research": {
+            "type": "object",
+            "properties": {
+                "personas": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "name",
+                            "description",
+                            "goals",
+                            "pain_points"
+                        ],
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "description": {
+                                "type": "string"
+                            },
+                            "goals": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "pain_points": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "behaviors": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                },
+                "user_needs": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "user_flows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "flow_name",
+                    "steps",
+                    "diagram_path"
+                ],
+                "properties": {
+                    "flow_name": {
+                        "type": "string",
+                        "description": "Name of the user flow, e.g. 'User Registration Flow'"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "step_number",
+                                "action",
+                                "screen"
+                            ],
+                            "properties": {
+                                "step_number": {
+                                    "type": "integer"
+                                },
+                                "action": {
+                                    "type": "string"
+                                },
+                                "screen": {
+                                    "type": "string"
+                                },
+                                "decision_point": {
+                                    "type": "boolean"
+                                },
+                                "alternatives": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "diagram_path": {
+                        "type": "string",
+                        "description": "Path to flow diagram image"
+                    }
+                }
+            }
+        },
+        "wireframes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "screen_name",
+                    "wireframe_path",
+                    "components"
+                ],
+                "properties": {
+                    "screen_name": {
+                        "type": "string",
+                        "description": "Name of the screen, e.g. 'Login Page', 'Dashboard'"
+                    },
+                    "wireframe_path": {
+                        "type": "string",
+                        "description": "Path to wireframe image file"
+                    },
+                    "fidelity": {
+                        "type": "string",
+                        "enum": [
+                            "low",
+                            "medium",
+                            "high"
+                        ]
+                    },
+                    "components": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "component_type",
+                                "purpose"
+                            ],
+                            "properties": {
+                                "component_type": {
+                                    "type": "string",
+                                    "description": "e.g. 'button', 'form', 'navigation', 'card'"
+                                },
+                                "purpose": {
+                                    "type": "string"
+                                },
+                                "interactions": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "annotations": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "information_architecture": {
+            "type": "object",
+            "properties": {
+                "site_map": {
+                    "type": "string",
+                    "description": "Path to site map diagram"
+                },
+                "navigation_structure": {
+                    "type": "object",
+                    "description": "Hierarchical navigation structure"
+                },
+                "content_hierarchy": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "interaction_patterns": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "pattern_name",
+                    "description",
+                    "usage"
+                ],
+                "properties": {
+                    "pattern_name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "usage": {
+                        "type": "string"
+                    },
+                    "examples": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "ux_specifications": {
+            "type": "object",
+            "properties": {
+                "accessibility_requirements": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "responsive_breakpoints": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "width": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "performance_targets": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "design_rationale": {
+            "type": "string",
+            "description": "Explanation of key UX decisions"
+        },
+        "agent_metadata": {
+            "type": "object",
+            "required": [
+                "agent_id",
+                "execution_time",
+                "status"
+            ],
+            "properties": {
+                "agent_id": {
+                    "type": "string",
+                    "const": "ux_designer"
+                },
+                "execution_time": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "completed",
+                        "failed",
+                        "blocked"
+                    ]
+                },
+                "notes": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

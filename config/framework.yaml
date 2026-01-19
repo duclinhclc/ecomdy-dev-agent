@@ -12,6 +12,8 @@ agents:
   models:
     product_manager: "gpt-4o"
     architect: "gpt-4o"
+    ux_designer: "gpt-4o"
+    ui_designer: "gpt-4o"
     backend_developer: "gpt-4o"
     frontend_developer: "gpt-4o"
     qa_engineer: "gpt-4o"

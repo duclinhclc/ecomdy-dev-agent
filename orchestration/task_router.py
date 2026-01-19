@@ -55,6 +55,14 @@ class TaskRouter:
             "sprint_planning": "product_manager",
             "architecture_design": "architect",
             "system_design": "architect",
+            "ux_design": "ux_designer",
+            "user_research": "ux_designer",
+            "wireframes": "ux_designer",
+            "user_flows": "ux_designer",
+            "ui_design": "ui_designer",
+            "visual_design": "ui_designer",
+            "mockups": "ui_designer",
+            "design_system": "ui_designer",
             "backend_implement": "backend_developer",
             "api_implement": "backend_developer",
             "database_implement": "backend_developer",
@@ -103,6 +111,8 @@ class TaskRouter:
         # Keyword patterns for each agent
         patterns = {
             "architect": ["design", "architecture", "component", "system design", "api spec"],
+            "ux_designer": ["ux", "user experience", "wireframe", "user flow", "persona", "journey map"],
+            "ui_designer": ["ui", "visual design", "mockup", "design system", "color", "typography", "icon"],
             "backend_developer": ["api", "backend", "server", "database", "endpoint"],
             "frontend_developer": ["ui", "frontend", "react", "component", "page", "css"],
             "qa_engineer": ["test", "qa", "validate", "quality", "bug"],

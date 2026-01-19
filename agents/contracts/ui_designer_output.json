@@ -1,0 +1,501 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$id": "https://atg-agent.dev/schemas/ui_designer_output.json",
+    "title": "UI Designer Output Schema",
+    "description": "Output contract for UI Designer agent - visual designs, design systems, and mockups",
+    "type": "object",
+    "required": [
+        "task_id",
+        "deliverables",
+        "mockups",
+        "design_system",
+        "agent_metadata"
+    ],
+    "properties": {
+        "task_id": {
+            "type": "string",
+            "pattern": "^task-[0-9]{3,}$"
+        },
+        "deliverables": {
+            "type": "object",
+            "required": [
+                "files_created"
+            ],
+            "properties": {
+                "files_created": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": [
+                            "path",
+                            "type",
+                            "description"
+                        ],
+                        "properties": {
+                            "path": {
+                                "type": "string"
+                            },
+                            "type": {
+                                "type": "string",
+                                "enum": [
+                                    "mockup",
+                                    "component",
+                                    "icon",
+                                    "illustration",
+                                    "design_system",
+                                    "prototype",
+                                    "asset"
+                                ]
+                            },
+                            "description": {
+                                "type": "string"
+                            },
+                            "format": {
+                                "type": "string",
+                                "enum": [
+                                    "png",
+                                    "svg",
+                                    "pdf",
+                                    "figma",
+                                    "sketch"
+                                ]
+                            },
+                            "dimensions": {
+                                "type": "object",
+                                "properties": {
+                                    "width": {
+                                        "type": "integer"
+                                    },
+                                    "height": {
+                                        "type": "integer"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "mockups": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "screen_name",
+                    "mockup_path",
+                    "fidelity"
+                ],
+                "properties": {
+                    "screen_name": {
+                        "type": "string",
+                        "description": "Name of the screen"
+                    },
+                    "mockup_path": {
+                        "type": "string",
+                        "description": "Path to mockup image file"
+                    },
+                    "fidelity": {
+                        "type": "string",
+                        "enum": [
+                            "high",
+                            "pixel-perfect"
+                        ]
+                    },
+                    "viewport": {
+                        "type": "string",
+                        "enum": [
+                            "mobile",
+                            "tablet",
+                            "desktop",
+                            "responsive"
+                        ]
+                    },
+                    "states": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "description": "e.g. 'default', 'hover', 'active', 'disabled', 'error'"
+                        }
+                    },
+                    "annotations": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "design_system": {
+            "type": "object",
+            "required": [
+                "colors",
+                "typography"
+            ],
+            "properties": {
+                "colors": {
+                    "type": "object",
+                    "required": [
+                        "palette"
+                    ],
+                    "properties": {
+                        "palette": {
+                            "type": "object",
+                            "properties": {
+                                "primary": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "properties": {
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "hex": {
+                                                "type": "string",
+                                                "pattern": "^#[0-9A-Fa-f]{6}$"
+                                            },
+                                            "rgb": {
+                                                "type": "string"
+                                            },
+                                            "usage": {
+                                                "type": "string"
+                                            }
+                                        }
+                                    }
+                                },
+                                "secondary": {
+                                    "type": "array"
+                                },
+                                "neutral": {
+                                    "type": "array"
+                                },
+                                "semantic": {
+                                    "type": "object",
+                                    "properties": {
+                                        "success": {
+                                            "type": "string"
+                                        },
+                                        "warning": {
+                                            "type": "string"
+                                        },
+                                        "error": {
+                                            "type": "string"
+                                        },
+                                        "info": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gradients": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "css": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "typography": {
+                    "type": "object",
+                    "required": [
+                        "font_families",
+                        "type_scale"
+                    ],
+                    "properties": {
+                        "font_families": {
+                            "type": "object",
+                            "properties": {
+                                "primary": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "source": {
+                                            "type": "string"
+                                        },
+                                        "weights": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "integer"
+                                            }
+                                        }
+                                    }
+                                },
+                                "secondary": {
+                                    "type": "object"
+                                },
+                                "monospace": {
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "type_scale": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "string"
+                                    },
+                                    "line_height": {
+                                        "type": "string"
+                                    },
+                                    "weight": {
+                                        "type": "integer"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "spacing": {
+                    "type": "object",
+                    "properties": {
+                        "scale": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "shadows": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "css": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                },
+                "border_radius": {
+                    "type": "object",
+                    "properties": {
+                        "values": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "value": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "components": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "component_name",
+                    "design_path"
+                ],
+                "properties": {
+                    "component_name": {
+                        "type": "string",
+                        "description": "e.g. 'Button', 'Card', 'Input Field'"
+                    },
+                    "design_path": {
+                        "type": "string",
+                        "description": "Path to component design file"
+                    },
+                    "variants": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "name": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "states": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "specifications": {
+                        "type": "object",
+                        "description": "Detailed specs for developers"
+                    }
+                }
+            }
+        },
+        "icons_and_graphics": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "format": {
+                        "type": "string"
+                    },
+                    "sizes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "prototypes": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "interactions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "accessibility": {
+            "type": "object",
+            "properties": {
+                "wcag_compliance": {
+                    "type": "string",
+                    "enum": [
+                        "AA",
+                        "AAA"
+                    ]
+                },
+                "color_contrast_ratios": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "combination": {
+                                "type": "string"
+                            },
+                            "ratio": {
+                                "type": "string"
+                            },
+                            "passes": {
+                                "type": "boolean"
+                            }
+                        }
+                    }
+                },
+                "focus_states": {
+                    "type": "string",
+                    "description": "Description of focus state designs"
+                }
+            }
+        },
+        "brand_consistency": {
+            "type": "object",
+            "properties": {
+                "brand_guidelines_followed": {
+                    "type": "boolean"
+                },
+                "deviations": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "element": {
+                                "type": "string"
+                            },
+                            "reason": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "design_rationale": {
+            "type": "string",
+            "description": "Explanation of key visual design decisions"
+        },
+        "handoff_notes": {
+            "type": "string",
+            "description": "Notes for developers implementing the designs"
+        },
+        "agent_metadata": {
+            "type": "object",
+            "required": [
+                "agent_id",
+                "execution_time",
+                "status"
+            ],
+            "properties": {
+                "agent_id": {
+                    "type": "string",
+                    "const": "ui_designer"
+                },
+                "execution_time": {
+                    "type": "number"
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "completed",
+                        "failed",
+                        "blocked"
+                    ]
+                },
+                "notes": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

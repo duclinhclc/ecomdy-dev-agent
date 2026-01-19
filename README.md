@@ -55,6 +55,8 @@ Sprint (bounded unit of work)
 |-------|---------------|-------|---------|
 | **Product Manager** | Requirements → sprint plan | User requirements | `sprint.yaml` |
 | **Architect** | System design | Sprint goals | `architecture/design.yaml` |
+| **UX Designer** | User experience & wireframes | Requirements + research | Wireframes + user flows |
+| **UI Designer** | Visual design & mockups | UX specs + brand guidelines | Mockups + design system |
 | **Backend Developer** | API/service implementation | Architecture spec | Code + tests |
 | **Frontend Developer** | UI/UX implementation | Architecture spec | Code + tests |
 | **QA Engineer** | Test creation & validation | Code + requirements | Test suite + report |
