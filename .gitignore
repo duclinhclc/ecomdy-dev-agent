@@ -25,6 +25,17 @@ venv/
 ENV/
 env/
 
+# Node
+node_modules/
+.npm-cache/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# Next.js
+.next/
+out/
+
 # IDE
 .vscode/
 .idea/
